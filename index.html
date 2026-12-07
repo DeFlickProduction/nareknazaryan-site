@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narek Nazaryan — Film Producer</title>
+    <meta name="description" content="Narek Nazaryan — Film Producer, Founder of DEFLICK PRODUCTION. 14+ years in film industry. 200+ projects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D48B;
+            --dark: #0A0A0A;
+            --dark2: #111111;
+            --dark3: #1A1A1A;
+            --gray: #888;
+            --white: #F5F5F5;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            padding: 20px 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10,10,10,0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201,168,76,0.1);
+            transition: all 0.3s;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a {
+            color: var(--gray); text-decoration: none;
+            font-size: 0.85rem; font-weight: 500;
+            letter-spacing: 1px; text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .menu-toggle { display: none; cursor: pointer; }
+        .menu-toggle span {
+            display: block; width: 25px; height: 2px;
+            background: var(--gold); margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1a1510 50%, #0A0A0A 100%);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-subtitle {
+            font-size: 0.9rem; letter-spacing: 6px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 20px; font-weight: 500;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700; line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-tagline {
+            font-size: 1.1rem; color: var(--gray);
+            max-width: 600px; margin: 0 auto 40px;
+            font-weight: 300;
+        }
+        .cta-btn {
+            display: inline-block; padding: 16px 50px;
+            border: 1px solid var(--gold); color: var(--gold);
+            text-decoration: none; text-transform: uppercase;
+            letter-spacing: 3px; font-size: 0.8rem; font-weight: 600;
+            transition: all 0.4s;
+        }
+        .cta-btn:hover {
+            background: var(--gold); color: var(--dark);
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator span {
+            display: block; width: 1px; height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* SECTIONS */
+        section { padding: 120px 60px; }
+        .section-label {
+            font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT */
+        .about { background: var(--dark2); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; max-width: 1200px; margin: 0 auto;
+        }
+        .about-text p {
+            color: var(--gray); margin-bottom: 20px;
+            font-size: 1rem; font-weight: 300; line-height: 1.8;
+        }
+        .stats {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 30px; margin-top: 40px;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem; color: var(--gold); line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.8rem; color: var(--gray);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* SERVICES */
+        .services { background: var(--dark); }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .service-card {
+            padding: 50px 35px;
+            border: 1px solid rgba(201,168,76,0.15);
+            transition: all 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0); transition: transform 0.4s;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            border-color: rgba(201,168,76,0.4);
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2rem; margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; margin-bottom: 15px;
+        }
+        .service-card p {
+            color: var(--gray); font-size: 0.9rem;
+            font-weight: 300; line-height: 1.7;
+        }
+
+        /* FILMOGRAPHY */
+        .filmography { background: var(--dark2); }
+        .films-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+        .film-card {
+            background: var(--dark3);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px; transition: all 0.4s;
+            position: relative;
+        }
+        .film-card:hover {
+            border-color: rgba(201,168,76,0.3);
+            transform: translateY(-3px);
+        }
+        .film-year {
+            font-size: 0.75rem; color: var(--gold);
+            letter-spacing: 3px; margin-bottom: 10px;
+        }
+        .film-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem; margin-bottom: 8px;
+        }
+        .film-meta {
+            color: var(--gray); font-size: 0.85rem;
+            font-weight: 300;
+        }
+        .film-type {
+            display: inline-block; margin-top: 15px;
+            padding: 4px 12px; border: 1px solid rgba(201,168,76,0.3);
+            font-size: 0.7rem; color: var(--gold);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements { background: var(--dark); }
+        .achievements-list {
+            max-width: 800px; margin: 0 auto;
+        }
+        .achievement-item {
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: flex-start; gap: 20px;
+        }
+        .achievement-icon { font-size: 1.5rem; margin-top: 3px; }
+        .achievement-item h3 {
+            font-size: 1.1rem; margin-bottom: 5px; font-weight: 500;
+        }
+        .achievement-item p {
+            color: var(--gray); font-size: 0.9rem; font-weight: 300;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: linear-gradient(135deg, var(--dark2) 0%, #1a1510 100%);
+            text-align: center;
+        }
+        .contact-info {
+            max-width: 600px; margin: 0 auto;
+        }
+        .contact-links {
+            display: flex; flex-direction: column; gap: 20px;
+            align-items: center; margin-top: 40px;
+        }
+        .contact-link {
+            color: var(--white); text-decoration: none;
+            font-size: 1.1rem; font-weight: 300;
+            transition: color 0.3s;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .contact-link:hover { color: var(--gold); }
+        .contact-link span { font-size: 1.3rem; }
+        .contact-cta {
+            margin-top: 60px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem; color: var(--gray);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 15px 25px; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.active {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0;
+                width: 100%; background: rgba(10,10,10,0.98);
+                padding: 30px; gap: 20px;
+            }
+            section { padding: 80px 25px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .films-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">NAREK NAZARYAN</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#filmography">Filmography</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-subtitle">Film Producer</p>
+        <h1>Narek<br>Nazaryan</h1>
+        <p class="hero-tagline">Founder of DEFLICK PRODUCTION. Producing compelling stories that resonate with audiences worldwide.</p>
+        <a href="#contact" class="cta-btn">Let's Work Together</a>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-grid">
+        <div>
+            <p class="section-label">About</p>
+            <h2 class="section-title">Turning Vision<br>Into Cinema</h2>
+        </div>
+        <div class="about-text">
+            <p>Narek Nazaryan is an Armenian film producer and founder of <strong style="color:var(--gold)">DEFLICK PRODUCTION</strong>. With over 14 years of professional experience in the film industry, he has produced and delivered more than 200 projects — from award-winning short films and documentaries to trailers, commercials, and branded content.</p>
+            <p>In 2022, Narek founded DEFLICK PRODUCTION and launched his career as an independent producer. His work has been selected and screened at international film festivals. Since 2023, he has served as the Artistic Director of cinemas in Dilijan and Gyumri, Armenia.</p>
+            <p>He also brings deep expertise in video editing, motion design, and post-production — a rare combination that allows him to oversee every stage of filmmaking from concept to distribution.</p>
+            <div class="stats">
+                <div>
+                    <div class="stat-number">14+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div>
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div>
+                    <div class="stat-number">14M+</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+                <div>
+                    <div class="stat-number">110K+</div>
+                    <div class="stat-label">Subscribers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>Film Production</h3>
+            <p>Full-cycle production from development to delivery. Short films, documentaries, feature films. Budget planning, scheduling, crew management.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">✂️</div>
+            <h3>Editing & Post</h3>
+            <p>Expert editing in Premiere Pro & DaVinci Resolve. Rhythmic cuts, storytelling through montage, color grading, sound design.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Motion Design</h3>
+            <p>Dynamic motion graphics and animation in After Effects. Title sequences, visual effects, branded content, social media reels.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🎯</div>
+            <h3>Distribution</h3>
+            <p>Festival strategy and submission management. Distribution planning, trailer production, poster design, marketing materials.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🎥</div>
+            <h3>Content Production</h3>
+            <p>Commercials, music videos, podcasts, YouTube content. 110K+ subscribers and 14M+ views across managed channels.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🏛️</div>
+            <h3>Cinema Curation</h3>
+            <p>Artistic direction and programming for cinema venues. Experience curating film programs in Dilijan and Gyumri, Armenia.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FILMOGRAPHY -->
+<section class="filmography" id="filmography">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Filmography</h2>
+    <div class="films-grid">
+        <div class="film-card">
+            <div class="film-year">2024</div>
+            <div class="film-title">Family Portrait</div>
+            <div class="film-meta">Dir. Arman Yeritsyan · Feature Documentary</div>
+            <span class="film-type">In Production</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2024</div>
+            <div class="film-title">Serozhik</div>
+            <div class="film-meta">Dir. Lusine Papoyan · Documentary</div>
+            <span class="film-type">Pre-Production</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">Equation with Two Unknowns</div>
+            <div class="film-meta">Dir. Lusine Papoyan · Narrative Short</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">Under the Open Sky</div>
+            <div class="film-meta">Dir. Arman Yeritsyan · Documentary</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">Hello, Fellini</div>
+            <div class="film-meta">Dir. Arman Yeritsyan · Documentary</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">The Subscriber Is Temporarily Unavailable</div>
+            <div class="film-meta">Dir. Arman Yeritsyan · Documentary</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">September 19</div>
+            <div class="film-meta">Dir. Astghik Ghazaryan · Narrative Short</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2023</div>
+            <div class="film-title">Where Are We Going?</div>
+            <div class="film-meta">Dir. Grigor Poghosyan · Documentary</div>
+            <span class="film-type">Distribution</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2022</div>
+            <div class="film-title">Resistance</div>
+            <div class="film-meta">Dir. Arman Yeritsyan · Documentary</div>
+            <span class="film-type">Completed</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2022</div>
+            <div class="film-title">Au79</div>
+            <div class="film-meta">Dir. Rafael Hovhannisyan · Narrative Short</div>
+            <span class="film-type">Completed</span>
+        </div>
+        <div class="film-card">
+            <div class="film-year">2022</div>
+            <div class="film-title">The Doll Named Lilit</div>
+            <div class="film-meta">Dir. Astghik Ghazaryan · Narrative Short</div>
+            <span class="film-type">Completed</span>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Achievements</h2>
+    <div class="achievements-list">
+        <div class="achievement-item">
+            <div class="achievement-icon">🏆</div>
+            <div>
+                <h3>International Film Festivals</h3>
+                <p>Multiple selections and screenings at international film festivals worldwide</p>
+            </div>
+        </div>
+        <div class="achievement-item">
+            <div class="achievement-icon">🎪</div>
+            <div>
+                <h3>Artistic Director — Cinema Venues</h3>
+                <p>Curating and managing cinema programs in Dilijan (2023) and Gyumri (2024), Armenia</p>
+            </div>
+        </div>
+        <div class="achievement-item">
+            <div class="achievement-icon">🏛️</div>
+            <div>
+                <h3>Museum Producer</h3>
+                <p>Producer of films and animations for Ervand Kochar Museum (2020–2024) and National Gallery of Armenia (2024)</p>
+            </div>
+        </div>
+        <div class="achievement-item">
+            <div class="achievement-icon">📈</div>
+            <div>
+                <h3>Digital Content — 14.2M+ Views</h3>
+                <p>Content producer for Samp-RP, leading online project with 110K+ subscribers and 14.2M+ views</p>
+            </div>
+        </div>
+        <div class="achievement-item">
+            <div class="achievement-icon">🎓</div>
+            <div>
+                <h3>Producer Training — ECLECTIKA PRODUCTION</h3>
+                <p>Completed producing masterclass by Ivan Stoletov, founder of ECLECTIKA PRODUCTION (2024)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's Create<br>Something Great</h2>
+    <div class="contact-info">
+        <p style="color:var(--gray); font-weight:300; margin-bottom: 20px;">
+            Open for new projects, collaborations, and creative partnerships.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:deflickproduction@gmail.com" class="contact-link">
+                <span>✉</span> deflickproduction@gmail.com
+            </a>
+            <a href="mailto:n.nazaryan95@gmail.com" class="contact-link">
+                <span>✉</span> n.nazaryan95@gmail.com
+            </a>
+            <a href="tel:+37495587488" class="contact-link">
+                <span>📱</span> +374 95 587-488
+            </a>
+        </div>
+        <div class="contact-cta">
+            <a href="mailto:deflickproduction@gmail.com" class="cta-btn">Send a Message</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span>© 2025 Narek Nazaryan. All rights reserved.</span>
+    <span>DEFLICK PRODUCTION</span>
+</footer>
+
+<script>
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .film-card, .achievement-item, .stat-number').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 50 ? '12px 60px' : '20px 60px';
+});
+</script>
+
+</body>
+</html>
